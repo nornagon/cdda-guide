@@ -1629,7 +1629,7 @@ export type BodyPart = {
   type: "body_part";
   id: string;
 
-  name: Translation;
+  name?: Translation;
   name_multiple?: Translation;
   accusative: Translation;
   accusative_multiple?: Translation;
