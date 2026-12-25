@@ -44,7 +44,21 @@ export const tileData = {
           set({ ...x, baseUrl: url });
         },
         (err) => {
-          console.error("Error fetching tiles", err);
+          // 0.I-1 is the last release that had tiles in CleverRaven repo, this simple fallback checks there for any case where fetching the tileset fails
+          if (url.includes("CleverRaven")) {
+            console.error("Error fetching fallback tiles", err);
+          } else {
+            const fallback = url
+              .replace(
+                "nornagon/cdda-data/main/data",
+                "CleverRaven/Cataclysm-DDA",
+              )
+              // These tileset folders had different names while in-repo in CleverRaven
+              .replace("MShockXotto%2B", "MshockXotto%2B")
+              .replace("NeoDays", "NeoDaysTileset")
+              .replace("Retrodays", "RetroDaysTileset");
+            if (fallback.includes("CleverRaven")) tileData.setURL(fallback);
+          }
         },
       );
     } else {
